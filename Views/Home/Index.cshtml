@@ -1,0 +1,50 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+    
+}
+@model List<CityWeather> 
+
+<main class="container">
+    <header class="header">
+        <div>
+            <h1 class="title">City Weather</h1>
+            <p class="subtitle">Rendered from your <code>List&lt;CityWeather&gt;</code> sample</p>
+        </div>
+        <div class="subtitle" id="now"></div>
+    </header>
+
+    <section class="grid" id="weatherGrid" aria-live="polite">
+
+        @for(int i = 0; i < Model.Count; i++)
+        {
+
+            <article class="card" role="article" aria-label="@Model[i].CityName">
+                <div class="card-head">
+                    <div class="city">
+                        <h2 class="city-name">@Model[i].CityName</h2>
+                    </div>
+                    <span class="badge">@Model[i].CityUniqueCode</span>
+                </div>
+
+                <p class="temp">
+                    @Model[i].TemperatureFahrenheit<span class="unit">°F</span>
+                </p>
+                <p class="temp-alt">≈ ${c} °C</p>
+
+                <div class="meta">
+                    <span class="dot" aria-hidden="true"></span>
+                    @{
+                        TimeOnly time;
+                        TimeOnly.TryParse(@Model[i].DateAndTime.ToString(), out time);
+                    }
+                    <span>@time</span>
+                </div>
+            </article>
+
+        }
+
+    </section>
+
+
+    <p class="footer-note">Temperatures shown in °F and °C (auto-converted).</p>
+</main>
